@@ -8,8 +8,12 @@ import com.nitesh.job.payload.AuthResponse;
 import com.nitesh.job.payload.LoginRequest;
 import com.nitesh.job.payload.SignupRequest;
 import com.nitesh.job.repository.UserRepository;
+import com.nitesh.job.security.JwtProvider;
 import com.nitesh.job.service.AuthService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +24,8 @@ import java.time.LocalDateTime;
 public class AuthServiceImpl implements AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtProvider jwtProvider;
+
     @Override
     public AuthResponse signup(SignupRequest req) throws Exception {
         if(userRepository.existsByEmail(req.getEmail())){
@@ -38,10 +44,13 @@ public class AuthServiceImpl implements AuthService {
                 .lastLogin(LocalDateTime.now())
                 .build();
         User saveUser=userRepository.save(user);
+        Authentication authentication=new UsernamePasswordAuthenticationToken(user.getEmail(),user.getPassword());
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+        String jwt= jwtProvider.generateToken(authentication, user.getId());
         AuthResponse res=new AuthResponse();
         res.setTitle("welcome "+saveUser.getFullName());
         res.setMessage("Register Successfully");
-        res.setJwt("jwt");
+        res.setJwt(jwt);
         res.setUser(UserMapper.toDTO(saveUser));
         return res;
     }

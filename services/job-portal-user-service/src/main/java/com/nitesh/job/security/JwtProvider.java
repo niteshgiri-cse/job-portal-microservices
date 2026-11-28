@@ -1,0 +1,52 @@
+
+package com.nitesh.job.security;
+
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
+
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
+import java.util.Collection;
+import java.util.Date;
+import java.util.stream.Collectors;
+
+@Service
+public class JwtProvider {
+
+    public final SecretKey secretKey =
+            Keys.hmacShaKeyFor(
+                    JwtConstant.SECRET_KEY.getBytes(StandardCharsets.UTF_8)
+            );
+
+    public String generateToken(
+            Authentication authentication, Long userId) {
+
+        Collection<? extends GrantedAuthority> authorities =
+                authentication.getAuthorities();
+
+        String roles = populateAuthorities(authorities);
+
+        return Jwts.builder()
+                .subject(authentication.getName())
+                .claim("userId", userId)
+                .claim("authorities", roles)
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + 86400000))
+                .signWith(secretKey)
+                .compact();
+    }
+
+    private String populateAuthorities(
+            Collection<? extends GrantedAuthority> authorities) {
+
+        return authorities.stream()
+                .map(GrantedAuthority::getAuthority)
+                .distinct()
+                .collect(Collectors.joining(","));
+    }
+}
