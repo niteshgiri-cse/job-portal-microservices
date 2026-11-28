@@ -1,0 +1,7 @@
+package com.nitesh.job.repository;
+
+import com.nitesh.job.modal.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+}
