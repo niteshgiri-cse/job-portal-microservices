@@ -6,7 +6,7 @@
 		<groupId>com.nitesh.job</groupId>
 		<artifactId>job-portal-service</artifactId>
 		<version>0.0.1-SNAPSHOT</version>
-		<relativePath/> <!-- lookup parent from repository -->
+		<relativePath>../pom.xml</relativePath>
 	</parent>
 	<artifactId>job-portal-user-service</artifactId>
 
@@ -14,6 +14,10 @@
 	<description>User Services-Auth, Profile,and User Management for Job Portal</description>
 
 	<dependencies>
+		<dependency>
+			<groupId>com.nitesh.job</groupId>
+			<artifactId>job-portal-common</artifactId>
+		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
@@ -27,6 +31,12 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>
 			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<!-- Lombok -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
 			<optional>true</optional>
 		</dependency>
 		<dependency>
