@@ -1,4 +1,19 @@
 package com.nitesh.job.dto.response;
 
-public class userResponse {
+import com.nitesh.job.domain.UserRole;
+import com.nitesh.job.domain.UserStatus;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+@Data
+public class UserResponse {
+    private Long id;
+    private String fullName;
+    private String email;
+    private String phone;
+    private String profileImage;
+    private UserRole role;
+    private UserStatus status;
+    private LocalDateTime lastLogin;
+    private LocalDateTime createdAt;
 }

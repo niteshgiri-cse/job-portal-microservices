@@ -55,6 +55,12 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <!-- common library version manage-->
+            <dependency>
+                <groupId>com.nitesh.job</groupId>
+                <artifactId>job-portal-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
 
             <!-- JWT -->
             <dependency>
