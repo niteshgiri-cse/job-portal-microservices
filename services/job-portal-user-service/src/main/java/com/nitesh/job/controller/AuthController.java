@@ -1,6 +1,7 @@
 package com.nitesh.job.controller;
 
 import com.nitesh.job.payload.AuthResponse;
+import com.nitesh.job.payload.LoginRequest;
 import com.nitesh.job.payload.SignupRequest;
 import com.nitesh.job.service.AuthService;
 import jakarta.validation.Valid;
@@ -21,5 +22,9 @@ public class AuthController {
     @PostMapping("/signup")
     public ResponseEntity<AuthResponse> signup(@RequestBody @Valid SignupRequest req) throws Exception {
         return ResponseEntity.ok(authService.signup(req));
+    }
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(@RequestBody @Valid LoginRequest req) throws Exception {
+        return ResponseEntity.ok(authService.login(req));
     }
 }
